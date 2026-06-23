@@ -1,0 +1,5 @@
+LOAD chroma.yaml
+LOAD chroma-example.yaml
+LOAD chroma-stack.yaml
+
+ENTRY chroma/stack-local
