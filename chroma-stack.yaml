@@ -1,0 +1,60 @@
+namespace: chroma
+
+stack:
+  defines: runnable
+  inherits: chroma/base
+  metadata:
+    name: Chroma Standalone Stack
+    description: |
+      Production-oriented standalone Chroma deployment with persistent storage
+      and no public service exposure by default. Keep the HTTP service private
+      for trusted Monk connections, or inherit this stack and set Chroma auth
+      variables with secret("chroma-auth-token") before adding ingress.
+    tags: chroma, vector-database, embeddings, ai-search, rag, standalone, production
+    website: https://www.trychroma.com/
+    source: https://github.com/chroma-core/chroma
+    publisher: monk.io
+    private: false
+  variables:
+    storage-volume-name:
+      type: string
+      value: chroma-stack
+      description: Name of the Monk volume subdirectory used for persistent data in the standalone stack.
+  services:
+    http:
+      container: chroma
+      port: <- $chroma-port
+      protocol: tcp
+      description: Private Chroma HTTP API endpoint for trusted Monk connections.
+
+stack-local:
+  defines: runnable
+  inherits: chroma/base
+  metadata:
+    name: Chroma Standalone Local Stack
+    description: |
+      Local verification flavor for the standalone Chroma stack. It keeps the
+      same persistent single-node Chroma service and publishes only the HTTP API
+      on a local non-privileged host port for external health checks.
+    tags: chroma, vector-database, embeddings, ai-search, rag, standalone, local
+    website: https://www.trychroma.com/
+    source: https://github.com/chroma-core/chroma
+    publisher: monk.io
+    private: false
+  variables:
+    host-http-port:
+      type: int
+      value: 8009
+      description: Non-privileged host port published by the local standalone flavor for Chroma HTTP API.
+    storage-volume-name:
+      type: string
+      value: chroma-stack-local
+      description: Name of the Monk volume subdirectory used for persistent data in the local standalone flavor.
+  services:
+    http:
+      container: chroma
+      port: <- $chroma-port
+      protocol: tcp
+      publish: true
+      host-port: <- $host-http-port
+      description: Published local Chroma HTTP API endpoint for standalone verification.

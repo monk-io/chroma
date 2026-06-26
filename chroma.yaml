@@ -1,0 +1,68 @@
+namespace: chroma
+
+base:
+  defines: runnable
+  metadata:
+    name: Chroma
+    description: |
+      Reusable Chroma vector database component for AI, RAG, and semantic
+      search stacks. Chroma is the runtime service itself and does not require
+      an external backing database or queue; applications can connect to its
+      private Monk service endpoint.
+    tags: chroma, vector-database, embeddings, ai-search, rag
+    website: https://www.trychroma.com/
+    source: https://github.com/chroma-core/chroma
+    publisher: monk.io
+    private: false
+  variables:
+    chroma-image-tag:
+      type: string
+      value: latest
+      description: Public ghcr.io/chroma-core/chroma image tag to run.
+    chroma-port:
+      type: int
+      value: 8000
+      description: Chroma HTTP API port inside the container.
+    is-persistent:
+      type: bool
+      env: IS_PERSISTENT
+      value: true
+      description: Enables persistent Chroma storage.
+    persist-directory:
+      type: string
+      env: PERSIST_DIRECTORY
+      value: /chroma/chroma
+      description: Directory inside the container where Chroma stores persistent data.
+    storage-volume-name:
+      type: string
+      value: chroma
+      description: Name of the Monk volume subdirectory used for persistent Chroma data.
+    anonymized-telemetry:
+      type: string
+      env: ANONYMIZED_TELEMETRY
+      value: "FALSE"
+      description: Whether Chroma anonymized product telemetry is enabled.
+    authn-provider:
+      type: string
+      env: CHROMA_SERVER_AUTHN_PROVIDER
+      value: ""
+      description: Optional Chroma authentication provider class; set in inheriting templates when exposing Chroma beyond trusted private connections.
+    authn-credentials:
+      type: string
+      env: CHROMA_SERVER_AUTHN_CREDENTIALS
+      value: ""
+      description: Sensitive optional Chroma authentication credentials; inheriting exposed templates should set this with secret("chroma-auth-token") using a plain secret name.
+  containers:
+    chroma:
+      image: ghcr.io/chroma-core/chroma
+      image-tag: <- $chroma-image-tag
+      paths:
+        - <- `${volume-path}/${storage-volume-name}:${persist-directory}`
+      restart: unless-stopped
+      privileged: false
+  services:
+    http:
+      container: chroma
+      port: <- $chroma-port
+      protocol: tcp
+      description: Private Chroma HTTP API endpoint for connected Monk workloads.
