@@ -1557,7 +1557,7 @@ dependencies = [
  "futures-util",
  "httpmock",
  "murmur3",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parking_lot",
  "reqwest 0.13.2",
  "rust-stemmers",
@@ -1640,7 +1640,7 @@ dependencies = [
  "futures",
  "itertools 0.13.0",
  "num_cpus",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parking_lot",
  "proptest",
  "proptest-state-machine",
@@ -1669,7 +1669,7 @@ dependencies = [
  "clap",
  "foyer",
  "mixtrics",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parking_lot",
  "serde",
  "serde_yaml",
@@ -1803,7 +1803,7 @@ dependencies = [
  "lazy_static",
  "mdac",
  "ndarray 0.16.1",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parking_lot",
  "proptest",
  "proptest-state-machine",
@@ -1859,7 +1859,7 @@ dependencies = [
  "indicatif",
  "itertools 0.13.0",
  "murmur3",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parking_lot",
  "parquet",
  "proptest",
@@ -1911,7 +1911,7 @@ dependencies = [
  "chroma-types",
  "futures",
  "hyper 1.8.1",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "proptest",
  "rand 0.8.5",
  "serde",
@@ -1947,7 +1947,7 @@ dependencies = [
  "gcloud-gax",
  "gcloud-googleapis",
  "gcloud-spanner",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parking_lot",
  "parquet",
  "proptest",
@@ -1980,7 +1980,7 @@ dependencies = [
  "futures",
  "k8s-openapi",
  "kube",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parking_lot",
  "schemars",
  "serde",
@@ -2043,7 +2043,7 @@ dependencies = [
  "faer",
  "fastbloom",
  "futures",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "proptest",
  "prost 0.14.3",
  "rand 0.8.5",
@@ -2103,7 +2103,7 @@ dependencies = [
  "chroma-types",
  "futures",
  "object_store",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "rand 0.8.5",
  "rand_xorshift 0.3.0",
  "serde",
@@ -2154,7 +2154,7 @@ dependencies = [
  "chroma-error",
  "futures",
  "libc",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parking_lot",
  "rand 0.8.5",
  "serde",
@@ -2176,9 +2176,9 @@ dependencies = [
  "fastrace-opentelemetry",
  "futures",
  "http 1.4.0",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "opentelemetry-otlp",
- "opentelemetry_sdk",
+ "opentelemetry_sdk 0.32.1",
  "rustls 0.23.37",
  "serde",
  "serde_json",
@@ -3495,8 +3495,8 @@ checksum = "beef82b9b66d159544235a372fd723b86a436f19ea8a28cb58f292951055d3a9"
 dependencies = [
  "fastrace",
  "log",
- "opentelemetry",
- "opentelemetry_sdk",
+ "opentelemetry 0.27.1",
+ "opentelemetry_sdk 0.27.1",
  "pollster",
 ]
 
@@ -3669,7 +3669,7 @@ dependencies = [
  "futures",
  "httpmock",
  "mdac",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "regex",
  "reqwest 0.13.2",
  "schemars",
@@ -3812,7 +3812,7 @@ dependencies = [
  "figment",
  "http-body-util",
  "mdac",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "serde",
  "serde_json",
  "thiserror 1.0.69",
@@ -3990,7 +3990,7 @@ dependencies = [
  "humantime",
  "indicatif",
  "itertools 0.13.0",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parking_lot",
  "petgraph",
  "proptest",
@@ -5920,7 +5920,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "749ed12bab176c8a42c13a679dd2de12876d5ad4abe7525548e31ae001a9ebbf"
 dependencies = [
  "itertools 0.14.0",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parking_lot",
 ]
 
@@ -6519,6 +6519,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "opentelemetry"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b0142c63252a9e054e68a4c61a5778f7b14f576274d593f8ce883d191a099682"
+dependencies = [
+ "futures-core",
+ "futures-sink",
+ "js-sys",
+ "pin-project-lite",
+ "thiserror 2.0.18",
+ "tracing",
+]
+
+[[package]]
 name = "opentelemetry-http"
 version = "0.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6527,7 +6541,7 @@ dependencies = [
  "async-trait",
  "bytes",
  "http 1.4.0",
- "opentelemetry",
+ "opentelemetry 0.27.1",
 ]
 
 [[package]]
@@ -6539,10 +6553,10 @@ dependencies = [
  "async-trait",
  "futures-core",
  "http 1.4.0",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "opentelemetry-http",
  "opentelemetry-proto",
- "opentelemetry_sdk",
+ "opentelemetry_sdk 0.27.1",
  "prost 0.13.5",
  "thiserror 1.0.69",
  "tokio",
@@ -6556,8 +6570,8 @@ version = "0.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a6e05acbfada5ec79023c85368af14abd0b307c015e9064d249b2a950ef459a6"
 dependencies = [
- "opentelemetry",
- "opentelemetry_sdk",
+ "opentelemetry 0.27.1",
+ "opentelemetry_sdk 0.27.1",
  "prost 0.13.5",
  "tonic 0.12.3",
 ]
@@ -6573,14 +6587,30 @@ dependencies = [
  "futures-executor",
  "futures-util",
  "glob",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "percent-encoding",
  "rand 0.8.5",
  "serde_json",
  "thiserror 1.0.69",
+ "tracing",
+]
+
+[[package]]
+name = "opentelemetry_sdk"
+version = "0.32.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b59f80e1ac4d5ff7a2db8fb6c80badb7f0f3f858211fba08dd9aaec750894f9"
+dependencies = [
+ "futures-channel",
+ "futures-executor",
+ "futures-util",
+ "opentelemetry 0.32.0",
+ "percent-encoding",
+ "portable-atomic",
+ "rand 0.9.2",
+ "thiserror 2.0.18",
  "tokio",
  "tokio-stream",
- "tracing",
 ]
 
 [[package]]
@@ -7976,7 +8006,7 @@ dependencies = [
  "gcloud-gax",
  "gcloud-googleapis",
  "gcloud-spanner",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "prost-types",
  "reqwest 0.13.2",
  "serde",
@@ -10215,8 +10245,8 @@ checksum = "97a971f6058498b5c0f1affa23e7ea202057a7301dbff68e968b2d578bcbd053"
 dependencies = [
  "js-sys",
  "once_cell",
- "opentelemetry",
- "opentelemetry_sdk",
+ "opentelemetry 0.27.1",
+ "opentelemetry_sdk 0.27.1",
  "smallvec",
  "tracing",
  "tracing-core",
@@ -10669,7 +10699,7 @@ dependencies = [
  "gcloud-gax",
  "gcloud-spanner",
  "guacamole",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parquet",
  "proptest",
  "prost-types",
@@ -11468,7 +11498,7 @@ dependencies = [
  "indicatif",
  "mdac",
  "num_cpus",
- "opentelemetry",
+ "opentelemetry 0.27.1",
  "parking_lot",
  "parquet",
  "proptest",
