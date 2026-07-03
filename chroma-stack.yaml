@@ -15,11 +15,6 @@ stack:
     source: https://github.com/chroma-core/chroma
     publisher: monk.io
     private: false
-  variables:
-    storage-volume-name:
-      type: string
-      value: chroma-stack
-      description: Name of the Monk volume subdirectory used for persistent data in the standalone stack.
   services:
     http:
       container: chroma
@@ -46,10 +41,6 @@ stack-local:
       type: int
       value: 8009
       description: Non-privileged host port published by the local standalone flavor for Chroma HTTP API.
-    storage-volume-name:
-      type: string
-      value: chroma-stack-local
-      description: Name of the Monk volume subdirectory used for persistent data in the local standalone flavor.
   services:
     http:
       container: chroma

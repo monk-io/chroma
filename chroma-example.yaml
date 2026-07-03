@@ -19,10 +19,6 @@ example-local:
       type: int
       value: 8008
       description: Non-privileged host port published by the local component example for Chroma HTTP API.
-    storage-volume-name:
-      type: string
-      value: chroma-example-local
-      description: Name of the Monk volume subdirectory used for persistent data in the local component example.
   services:
     http:
       container: chroma
