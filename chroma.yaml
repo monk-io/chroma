@@ -33,10 +33,6 @@ base:
       env: PERSIST_DIRECTORY
       value: /chroma/chroma
       description: Directory inside the container where Chroma stores persistent data.
-    storage-volume-name:
-      type: string
-      value: chroma
-      description: Name of the Monk volume subdirectory used for persistent Chroma data.
     anonymized-telemetry:
       type: string
       env: ANONYMIZED_TELEMETRY
@@ -56,13 +52,17 @@ base:
     chroma:
       image: ghcr.io/chroma-core/chroma
       image-tag: <- $chroma-image-tag
-      paths:
-        - <- `${volume-path}/${storage-volume-name}:${persist-directory}`
       restart: unless-stopped
       privileged: false
+      mounted-volumes:
+        chroma-data:
+          path: <- $persist-directory
   services:
     http:
       container: chroma
       port: <- $chroma-port
       protocol: tcp
       description: Private Chroma HTTP API endpoint for connected Monk workloads.
+  volumes:
+    chroma-data:
+      kind: local
